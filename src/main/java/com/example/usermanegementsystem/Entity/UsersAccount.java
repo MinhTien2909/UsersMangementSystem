@@ -7,6 +7,7 @@ import lombok.*;
 
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.util.List;
 
 @Entity
 @Table(name = "users_account")
@@ -38,4 +39,6 @@ public class UsersAccount implements Serializable {
     @Enumerated(EnumType.STRING)
     private Status status;
 
+    @OneToMany(mappedBy = "usersAccount")
+    private List<UsersAccount> UsersAccount;
 }

@@ -18,4 +18,29 @@ public class UsersAccountServiceImpl implements UsersAccountService {
     public List<UsersAccount> getAll(){
         return usersAccountRepo.findAll();
     }
+
+    @Override
+    public UsersAccount getById(Long id){
+        return usersAccountRepo.findById(id).get();
+    }
+
+    @Override
+    public UsersAccount create(UsersAccount usersAccount) {
+        return usersAccountRepo.save(usersAccount);
+    }
+
+
+    @Override
+    public UsersAccount update(Long id ,UsersAccount usersAccount) {
+        getById(id);
+        usersAccount.setId(id);
+        return usersAccountRepo.save(usersAccount);
+    }
+
+    @Override
+    public UsersAccount delete(Long id) {
+        UsersAccount usersAccount = getById(id);
+        usersAccountRepo.delete(usersAccount);
+        return usersAccount;
+    }
 }
