@@ -1,8 +1,8 @@
 package com.example.usermanegementsystem.Entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
-import org.springframework.stereotype.Service;
 
 import java.io.Serializable;
 import java.util.List;
@@ -27,6 +27,7 @@ public class GroupAccount implements Serializable {
     private String description;
 
     @OneToMany(mappedBy = "groupAccount")
-    private List<GroupAccount> groupAccounts;
-
+    @ToString.Exclude
+    @JsonIgnore
+    private List<UserGroup> userGroups;
 }

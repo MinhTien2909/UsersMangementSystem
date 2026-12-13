@@ -1,7 +1,9 @@
 package com.example.usermanegementsystem.Entity;
 
 import com.example.usermanegementsystem.common.Gender;
+import com.example.usermanegementsystem.common.Role;
 import com.example.usermanegementsystem.common.Status;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -39,6 +41,18 @@ public class UsersAccount implements Serializable {
     @Enumerated(EnumType.STRING)
     private Status status;
 
-    @OneToMany(mappedBy = "usersAccount")
-    private List<UsersAccount> UsersAccount;
+    @Column(name = "username")
+    private String username;
+
+    @Column(name = "password")
+    private String password;
+
+    @Column(name = "role")
+    @Enumerated(EnumType.STRING)
+    private Role role;
+
+    @OneToMany(mappedBy = "userAccount")
+    @ToString.Exclude
+    @JsonIgnore
+    private List<UserGroup> userGroups;
 }

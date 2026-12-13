@@ -1,10 +1,10 @@
 package com.example.usermanegementsystem.Entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
-import org.apache.catalina.User;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.service.registry.HttpServiceGroupConfigurer;
+
+import java.io.Serializable;
 
 @Entity
 @Table(name = "users_group_account")
@@ -13,19 +13,19 @@ import org.springframework.web.service.registry.HttpServiceGroupConfigurer;
 @NoArgsConstructor
 @AllArgsConstructor
 @ToString
-public class UserGroup {
+public class UserGroup implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @Column(name = "group_id")
+    @JoinColumn(name = "group_id")
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     private GroupAccount groupAccount;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @Column(name = "user_id")
+    @JoinColumn(name = "user_id")
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     private UsersAccount userAccount;
-
-
 }

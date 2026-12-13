@@ -3,6 +3,7 @@ package com.example.usermanegementsystem.Controller;
 import com.example.usermanegementsystem.Entity.GroupAccount;
 import com.example.usermanegementsystem.Entity.UsersAccount;
 import com.example.usermanegementsystem.Service.GroupAccountService;
+import com.example.usermanegementsystem.dto.Request.GroupCreateReq;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -39,6 +40,7 @@ public class GroupAccountController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<GroupAccount> deleteGroup(@PathVariable Long id) {
-        return ResponseEntity.ok(groupAccountService.deleteGroup(id));
+        groupAccountService.deleteGroup(id);
+        return ResponseEntity.ok(null);
     }
 }

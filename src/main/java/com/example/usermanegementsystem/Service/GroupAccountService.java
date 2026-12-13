@@ -10,5 +10,5 @@ public interface GroupAccountService {
     GroupAccount getOne(Long id);
     GroupAccount createGroup(GroupAccount groupAccount);
     GroupAccount updateGroup(Long id, GroupAccount groupAccount);
-    GroupAccount deleteGroup(Long id);
+    void deleteGroup(Long id);
 }

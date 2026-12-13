@@ -25,6 +25,7 @@ public class GroupAccountServiceImpl implements GroupAccountService {
 
     @Override
     public GroupAccount createGroup(GroupAccount groupAccount) {
+
         return groupAccountRepo.save(groupAccount);
     }
 
@@ -36,9 +37,8 @@ public class GroupAccountServiceImpl implements GroupAccountService {
     }
 
     @Override
-    public GroupAccount deleteGroup(Long id) {
+    public void deleteGroup(Long id) {
         GroupAccount groupAccount = getOne(id);
         groupAccountRepo.deleteById(id);
-        return groupAccount;
     }
 }
